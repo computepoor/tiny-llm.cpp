@@ -22,7 +22,7 @@ ctest --test-dir build -C Debug --output-on-failure
 
 - [x] Dot product
 - [x] Matrix-vector multiplication
-- [ ] Matrix-matrix multiplication
+- [x] Matrix-matrix multiplication
 - [ ] Softmax
 - [ ] RMSNorm
 - [ ] SiLU
@@ -35,4 +35,8 @@ ctest --test-dir build -C Debug --output-on-failure
 - [ ] Token generation and sampling
 - [ ] Multithreading and performance profiling
 - [ ] Quantized inference
+
+## Benchmarks
+
+See the [matrix multiplication experiments](benchmarks/README.md) for baseline measurements and performance comparisons.
 
