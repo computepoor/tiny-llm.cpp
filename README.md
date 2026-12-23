@@ -1,6 +1,6 @@
 # tiny-llm.cpp
 
-A CPU-first transformer inference engine built incrementally in C++17.
+Transformer in c++
 
 ## Development
 
