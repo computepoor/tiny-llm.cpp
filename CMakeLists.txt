@@ -16,3 +16,6 @@ add_test(NAME matvec COMMAND test_matvec)
 add_executable(test_matmul tests/test_matmul.cpp)
 target_link_libraries(test_matmul PRIVATE tiny_llm)
 add_test(NAME matmul COMMAND test_matmul)
+
+add_executable(benchmark_matmul benchmarks/benchmark_matmul.cpp)
+target_link_libraries(benchmark_matmul PRIVATE tiny_llm)
