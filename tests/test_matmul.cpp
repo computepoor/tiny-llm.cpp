@@ -8,7 +8,7 @@
 using Matrix = std::vector<std::vector<float>>;
 using MatmulFn = std::function<Matrix(const Matrix&, const Matrix&)>;
 
-int run_matmul_ikj_tests(MatmulFn matmul){
+int run_matmul_tests(MatmulFn matmul){
     int fails=0;
     auto one_test = [&](const char* name , const std::function<bool()>& test){
         try{
@@ -89,6 +89,8 @@ int run_matmul_ikj_tests(MatmulFn matmul){
 int main() {    
     int fails = 0;
     
-    fails+=run_matmul_ikj_tests(tiny_llm::matmul);
+    fails+=run_matmul_tests(tiny_llm::matmul);
+    fails+=run_matmul_tests(tiny_llm::matmul_ijk);
+    
     return fails == 0 ? 0 : 1;
 }

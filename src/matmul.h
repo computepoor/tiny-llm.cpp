@@ -2,7 +2,14 @@
 #include <vector>
 
 namespace tiny_llm {
-std::vector<std::vector<float>> matmul(
-    const std::vector<std::vector<float>>& a,
-    const std::vector<std::vector<float>>& b);
+    using Matrix=std::vector<std::vector<float>>; 
+    bool areBothEmpty(const tiny_llm::Matrix& a, const tiny_llm::Matrix& b);
+    Matrix matmul(
+        const Matrix& a,
+        const Matrix& b);
+
+    Matrix matmul_ijk(
+        const Matrix& a,
+        const Matrix& b);
+
 }
