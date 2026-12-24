@@ -3,8 +3,8 @@
 
 namespace tiny_llm {
 
-    void dim_check_matmul(const std::vector<std::vector<float>>& matrixA,
-                        const std::vector<std::vector<float>>& matrixB){
+    void dim_check_matmul(const Matrix& matrixA,
+                        const Matrix& matrixB){
 
         if (matrixA.size() == 0 || matrixB.size() == 0) {
             if (!(matrixA.size() ^ matrixB.size()))return; // if both are empty its valid
@@ -18,21 +18,45 @@ namespace tiny_llm {
             if (matrixB[i].size() != matrixB[0].size()) throw std::invalid_argument("tensor size dont match");
 		}
     }
-    std::vector<std::vector<float>> matmul(
-        const std::vector<std::vector<float>>& a,
-        const std::vector<std::vector<float>>& b) {
+
+    bool areBothEmpty(const Matrix& a, const Matrix& b)
+    {
+        return a.empty() && b.empty();
+    }
+
+    Matrix matmul(
+        const Matrix& a,
+        const Matrix& b) {
+        if (areBothEmpty(a, b)) {
+            return {};
+        }
         dim_check_matmul(a,b);
-        std::vector<std::vector<float>> result;
-        result.reserve(a.size());
+        Matrix result(a.size(),std::vector<float>(b[0].size()));
         for(std::size_t i = 0;i<a.size();i++){
-            result.push_back(std::vector<float>());
-            result[0].reserve(b[0].size());
             for(std::size_t k=0; k<b[0].size();k++){
                 float res = 0;
                 for(std::size_t j=0;j<b.size();j++){
                     res+= a[i][j]*b[j][k];
                 }
-                result[i].push_back(res);
+                result[i][k]=res;
+            }
+        }
+        return result;
+    }
+
+    Matrix matmul_ijk(
+        const Matrix& a,
+        const Matrix& b) {
+        if (areBothEmpty(a,b)) {
+            return {};
+        }
+        dim_check_matmul(a,b);
+        Matrix result(a.size(),std::vector<float>(b[0].size()));
+        for(std::size_t i = 0;i<a.size();i++){
+            for(std::size_t j=0; j<b.size();j++){
+                for(std::size_t k=0;k<b[0].size(); k++) {
+                    result[i][k]+= a[i][j]*b[j][k];
+                }
             }
         }
         return result;
