@@ -5,7 +5,7 @@
 #include <iostream>
 #include <cmath>
 
-using Matrix = std::vector<std::vector<float>>;
+using Matrix = tiny_llm::Matrix;
 using MatmulFn = std::function<Matrix(const Matrix&, const Matrix&)>;
 
 int run_matmul_tests(MatmulFn matmul){
